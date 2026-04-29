@@ -85,9 +85,9 @@ export class Experience {
   }
 
   private initGUI(): void {
-    const fractalFolder = this.gui.addFolder("Ajustes del Fractal");
-    fractalFolder.add(this.shaderMaterial.uniforms.uPower, "value", 1, 20).name("Forma");
-    fractalFolder.add(this.shaderMaterial.uniforms.uIterations, "value", 1, 256, 1).name("Detalle");
+    const fractalFolder = this.gui.addFolder("Ajustes Geométricos");
+    fractalFolder.add(this.shaderMaterial.uniforms.uPower, "value", 1, 20).name("Complejidad de Forma");
+    fractalFolder.add(this.shaderMaterial.uniforms.uIterations, "value", 1, 256, 1).name("Nivel de Detalle");
     
     const qualityFolder = this.gui.addFolder("Calidad Visual");
     qualityFolder.add(this.shaderMaterial.uniforms.uMaxSteps, "value", 32, 2000, 1).name("Potencia de Render");
