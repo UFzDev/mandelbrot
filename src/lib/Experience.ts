@@ -85,20 +85,20 @@ export class Experience {
   }
 
   private initGUI(): void {
-    const fractalFolder = this.gui.addFolder("Control del Universo");
-    fractalFolder.add(this.shaderMaterial.uniforms.uPower, "value", 1, 20).name("Poder Fractal");
+    const fractalFolder = this.gui.addFolder("Ajustes del Fractal");
+    fractalFolder.add(this.shaderMaterial.uniforms.uPower, "value", 1, 20).name("Forma");
     fractalFolder.add(this.shaderMaterial.uniforms.uIterations, "value", 1, 256, 1).name("Detalle");
     
-    const qualityFolder = this.gui.addFolder("Calidad de Renderizado");
-    qualityFolder.add(this.shaderMaterial.uniforms.uMaxSteps, "value", 32, 2000, 1).name("Pasos del Rayo");
-    qualityFolder.add(this.shaderMaterial.uniforms.uMinDist, "value", 0.00001, 0.01).name("Umbral de Precisión");
+    const qualityFolder = this.gui.addFolder("Calidad Visual");
+    qualityFolder.add(this.shaderMaterial.uniforms.uMaxSteps, "value", 32, 2000, 1).name("Potencia de Render");
+    qualityFolder.add(this.shaderMaterial.uniforms.uMinDist, "value", 0.00001, 0.01).name("Nitidez");
 
-    const visualFolder = this.gui.addFolder("Visuales");
-    visualFolder.add(this.shaderMaterial.uniforms.uBrightness, "value", 0, 5).name("Luminiscencia");
-    visualFolder.addColor({ color: "#ff0088" }, "color").name("Color Primario").onChange((v: string) => {
+    const visualFolder = this.gui.addFolder("Colores y Brillo");
+    visualFolder.add(this.shaderMaterial.uniforms.uBrightness, "value", 0, 5).name("Brillo");
+    visualFolder.addColor({ color: "#ff0088" }, "color").name("Color 1").onChange((v: string) => {
       this.shaderMaterial.uniforms.uColor1.value.set(v);
     });
-    visualFolder.addColor({ color: "#00ffff" }, "color").name("Color Secundario").onChange((v: string) => {
+    visualFolder.addColor({ color: "#00ffff" }, "color").name("Color 2").onChange((v: string) => {
       this.shaderMaterial.uniforms.uColor2.value.set(v);
     });
 
