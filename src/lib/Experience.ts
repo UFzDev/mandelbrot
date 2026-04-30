@@ -55,7 +55,6 @@ export class Experience {
   }
 
   private initWorld(): void {
-    // 1. Material de Raymarching
     this.shaderMaterial = new THREE.ShaderMaterial({
       vertexShader: vertexShader,
       fragmentShader: fragmentShader,
@@ -63,24 +62,22 @@ export class Experience {
         uTime: { value: 0 },
         uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
         uPower: { value: 8.0 },
-        uIterations: { value: 10 },
+        uIterations: { value: 32 },
         uBrightness: { value: 1.5 },
         uColor1: { value: new THREE.Color("#ff0088") },
         uColor2: { value: new THREE.Color(0x00ffff) },
+        uMaxSteps: { value: 128 },
+        uMinDist: { value: 0.001 },
         uCameraPosition: { value: new THREE.Vector3() },
         uViewMatrix: { value: new THREE.Matrix4() },
-        // Nuevos uniformes de calidad
-        uMaxSteps: { value: 128 },
-        uMinDist: { value: 0.001 }
+        uProjectionMatrixInverse: { value: new THREE.Matrix4() }
       }
     });
 
-    // 2. Plano de pantalla completa que sigue a la cámara
     this.shaderMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.shaderMaterial);
     this.shaderMesh.frustumCulled = false;
     this.scene.add(this.shaderMesh);
     
-    // Posición inicial
     this.renderer.camera.position.set(0, 0, 3);
   }
 
@@ -111,13 +108,12 @@ export class Experience {
   private start(): void {
     this.renderer.animate(() => {
       this.time.tick();
-      const elapsedTime = this.time.getElapsedTime();
-
-      // Inyectamos los datos de la cámara real en el shader
       const camera = this.renderer.camera;
+      
+      this.shaderMaterial.uniforms.uTime.value = this.time.getElapsedTime();
       this.shaderMaterial.uniforms.uCameraPosition.value.copy(camera.position);
       this.shaderMaterial.uniforms.uViewMatrix.value.copy(camera.matrixWorld);
-      this.shaderMaterial.uniforms.uTime.value = elapsedTime;
+      this.shaderMaterial.uniforms.uProjectionMatrixInverse.value.copy(camera.projectionMatrixInverse);
       
       this.shaderMaterial.uniforms.uResolution.value.set(
         window.innerWidth * window.devicePixelRatio,
