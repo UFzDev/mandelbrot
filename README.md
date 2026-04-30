@@ -1,92 +1,67 @@
-# 🚀 Three.js + TypeScript Starter
+# Mandelbrot Nexus 3D 🌌
 
-Este proyecto es una base de Three.js configurada con **Vite**, **TypeScript** y **Bun**.
+Un explorador de fractales volumétricos de alto rendimiento construido con **Three.js** y **GLSL**. Este proyecto implementa un motor de **Raymarching** avanzado para renderizar el conjunto de Mandelbrot en tres dimensiones (Mandelbulb) con iluminación dinámica y precisión adaptativa.
 
----
+![Estado del Proyecto](https://img.shields.io/badge/Estado-Estable-green)
+![Tecnología](https://img.shields.io/badge/Engine-Three.js-blue)
+![Shader](https://img.shields.io/badge/Language-GLSL-orange)
 
-## 📜 Créditos
-Este proyecto está basado en el repositorio original de [CastDev-j/threejs-ts-starter](https://github.com/CastDev-j/threejs-ts-starter).
+## 🚀 Características Principales
 
----
+- **Motor de Raymarching Volumétrico:** Renderizado de fractales 3D puros basados en la ecuación $z_{n+1} = z_n^n + c$.
+- **Navegación 1:1:** Implementación de inversión de matriz de proyección para una interacción fluida y natural con el ratón.
+- **Precisión Adaptativa:** Algoritmo de detección de colisiones que ajusta el umbral de distancia dinámicamente para eliminar artefactos visuales (líneas de error) durante el zoom profundo.
+- **Iluminación Cinemática:** Oclusión ambiental, luces de contorno (Rim Lighting) y niebla de profundidad calculada en tiempo real por la GPU.
+- **Interfaz Intuitiva:** Control total sobre la topología del fractal, el nivel de detalle y la fidelidad del renderizado.
 
-## 📦 Instalación
+## 🛠️ Tecnologías Utilizadas
 
-Para configurar el proyecto desde cero, primero asegúrate de tener [Bun](https://bun.sh/) instalado en tu sistema.
+- **Núcleo:** [Three.js](https://threejs.org/) (WebGL 2.0)
+- **Lógica de Render:** GLSL (Shaders de fragmento y vértice)
+- **Lenguaje:** TypeScript (Strict mode)
+- **Bundler:** Vite
+- **UI:** lil-gui
+- **Estilos:** TailwindCSS
 
-1. **Instalar dependencias:**
+## 📦 Instalación y Ejecución
+
+Para ejecutar este proyecto localmente, asegúrate de tener instalado [Node.js](https://nodejs.org/) o [Bun](https://bun.sh/).
+
+1. **Clonar el repositorio:**
+
+   ```bash
+   git clone https://github.com/UFzDev/mandelbrot.git
+   ```
+
+2. **Instalar dependencias:**
+
    ```bash
    bun install
+   # o
+   npm install
    ```
-2. **Arrancar el servidor de desarrollo:**
+
+3. **Ejecutar en modo desarrollo:**
    ```bash
    bun run dev
+   # o
+   npm run dev
    ```
 
----
+## 🧠 Detalles de Ingeniería
 
-## 🎮 Cómo usar este Proyecto
+### La Ecuación de Mandelbulb
 
-1. **Controlar la Experiencia:** En `src/lib/Experience.ts` se añaden objetos, luces y se programa la lógica principal.
-2. **Punto de Entrada:** `src/index.ts` solo se encarga de arrancar la aplicación.
-3. **Añadir Interfaz:** En `index.html` se añaden botones o textos 2D que flotarán sobre el canvas 3D.
-4. **Publicar:** Cuando termines, corre `bun run build` para generar la carpeta `dist/` lista para subirla a cualquier hosting.
+El motor utiliza una representación de coordenadas polares para elevar puntos en 3D a potencias superiores, permitiendo que la icónica forma 2D de Mandelbrot se despliegue en un volumen complejo.
 
----
+### Optimización en GPU
 
-## 🛠️ Archivos Modificables
+A diferencia del renderizado tradicional por polígonos, este proyecto calcula la superficie del fractal mediante **Esferas de Paso (Sphere Tracing)**. Esto permite una resolución infinita teórica, limitada únicamente por la precisión de coma flotante de la tarjeta gráfica.
 
-Son los que definen la experiencia del usuario.
+## 📄 Licencia
 
-### 🔵 `src/index.ts`
-Es el punto de arranque (Bootstrap). No deberías necesitar tocarlo mucho; su única misión es inicializar la clase `Experience`.
-
-### 🟠 `src/lib/Experience.ts`
-Este es el **corazón creativo**. Aquí se conectan los objetos, las luces y la lógica de movimiento.
-- **¿Qué más se puede agregar aquí?**
-    - **Nuevos Actores:** Esferas, planos, o modelos 3D complejos cargados externamente.
-    - **Lógica de Juego:** Contadores de puntos, colisiones entre objetos.
-    - **Interactividad:** Que el cubo cambie de color cuando hagas clic sobre él o se mueva con las flechas del teclado.
-    - **Post-procesamiento:** Efectos de cine como desenfoque (blur) o brillo (bloom).
-
-### 🟢 `index.html`
-Es el esqueleto. Usado principalmente para elementos que están "fuera" del mundo 3D.
-- **¿Qué más se puede agregar aquí?**
-    - **HUD/UI:** Un menú de pausa, una barra de carga o un letrero de "Game Over".
-    - **Fuentes Externas:** Enlaces a Google Fonts para que tus textos se vean increíbles.
-    - **Scripts de análisis:** Como Google Analytics o Pixel de Meta.
-
-### 🔴 `global.css`
-Aquí esta cargado Tailwind CSS y tus reglas de diseño global.
-- **¿Qué más se puede agregar aquí?**
-    - **Variables de Color:** Define tus propios colores (ej: `--color-primary: #ff00ff`).
-    - **Animaciones CSS:** Efectos para tus botones de la interfaz 2D.
-    - **Cursores personalizados:** Cambiar el puntero del ratón por una mira o algo más temático.
+Este proyecto está bajo la licencia MIT. Siéntete libre de explorar, modificar y mejorar el código.
 
 ---
 
-## 🏗️ La Capa de Abstracción
-
-### 📂 `src/lib/`
-Aquí van las herramientas reutilizables.
-- **¿Qué más se puede agregar aquí?**
-    - **`InputManager.ts`:** Un archivo para centralizar los controles de teclado/gamepad.
-    - **`AssetLoader.ts`:** Una herramienta para cargar muchas texturas al mismo tiempo con una barra de progreso.
-    - **`MathUtils.ts`:** Funciones propias para calcular trayectorias o curvas puntuales.
-
----
-
-## 🚫 Archivos que "NO SE DEBEN MODIFICAR"
-
-Modificarlos sin conocimiento puede romper el proyecto.
-
-1.  **`src/lib/renderer.ts`**: Es el motor de renderizado. Ya maneja el resize, la cámara y los FPS.
-2.  **`bun.lock` / `package-lock.json`**: Son los registros de seguridad de las librerías. No se editan a mano, solo mediante comandos de terminal.
-3.  **`tsconfig.json`**: Las reglas de TypeScript.
-4.  **`vite.config.ts`**: Si se modifica, Tailwind o Three.js podrían dejar de compilar.
-5.  **`vite-env.d.ts`**: Solo sirve para que el editor de código no muestre errores falsos.
-
----
-
-## 🚀 Comandos Rápidos
-- `bun run dev`: Arranca el estudio de grabación (Servidor local).
-- `bun run build`: Prepara el proyecto para publicarlo en internet.
+Desarrollado con ❤️ por [UFzDev]
